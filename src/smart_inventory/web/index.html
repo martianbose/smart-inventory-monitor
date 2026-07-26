@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Inventory control and replenishment intelligence for growing operations.">
+    <title>StockPilot · Inventory Control</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><span class="brand-mark">SP</span><span><strong>StockPilot</strong><small>Inventory control</small></span></a>
+      <nav><a href="#inventory">Inventory</a><a href="#activity">Activity</a><a href="/docs">API docs</a></nav>
+      <span class="live"><i></i>System online</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Operations command center</p>
+          <h1>Keep stock moving.<br><em>Never lose the signal.</em></h1>
+          <p class="intro">See what you have, what is running low, and what to reorder—from one focused workspace.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="primary" id="movement-button">Record movement</button>
+          <a class="secondary" href="/inventory/export.csv">Export CSV</a>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Inventory summary">
+        <article><span>Total inventory value</span><strong id="inventory-value">—</strong><small>Current stock at unit cost</small></article>
+        <article><span>Units on hand</span><strong id="units-on-hand">—</strong><small id="product-count">Across — products</small></article>
+        <article class="warning"><span>Low stock</span><strong id="low-count">—</strong><small>At or below reorder point</small></article>
+        <article class="danger"><span>Out of stock</span><strong id="out-count">—</strong><small>Immediate replenishment</small></article>
+      </section>
+
+      <section class="workspace" id="inventory">
+        <article class="panel inventory-panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">Live catalog</p><h2>Inventory positions</h2></div>
+            <div class="tools">
+              <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search product, SKU, supplier…" aria-label="Search inventory"></label>
+              <select id="status-filter" aria-label="Filter by stock status">
+                <option value="all">All stock</option>
+                <option value="healthy">Healthy</option>
+                <option value="low-stock">Low stock</option>
+                <option value="out-of-stock">Out of stock</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Product</th><th>Location</th><th>On hand</th><th>Status</th><th>Reorder</th></tr></thead>
+              <tbody id="inventory-table"><tr><td colspan="5" class="empty">Loading inventory…</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="panel attention">
+          <div class="panel-head"><div><p class="eyebrow">Decision support</p><h2>Reorder queue</h2></div><span id="queue-count">0 items</span></div>
+          <div id="reorder-list"><p class="empty">Checking stock levels…</p></div>
+        </aside>
+      </section>
+
+      <section class="panel activity" id="activity">
+        <div class="panel-head"><div><p class="eyebrow">Audit trail</p><h2>Recent stock movements</h2></div><button class="text-button" id="refresh-button">Refresh data</button></div>
+        <div class="activity-list" id="movement-list"><p class="empty">Loading movement history…</p></div>
+      </section>
+    </main>
+
+    <dialog id="movement-dialog">
+      <form id="movement-form">
+        <div class="dialog-head"><div><p class="eyebrow">Stock ledger</p><h2>Record movement</h2></div><button type="button" id="close-button" aria-label="Close">×</button></div>
+        <label>Product<select name="sku" id="product-select" required></select></label>
+        <label>Movement type<select name="movement_type" id="movement-type" required><option value="receipt">Stock received</option><option value="issue">Stock issued</option><option value="adjustment">Inventory adjustment</option></select></label>
+        <label>Quantity<input name="quantity" type="number" min="1" step="1" value="10" required><small>Enter a positive number; issued stock is deducted automatically.</small></label>
+        <label>Reference<input name="reference" maxlength="100" placeholder="PO-1048 or SO-8821" required></label>
+        <p class="feedback" id="form-feedback" role="status"></p>
+        <button class="primary submit" type="submit">Save movement</button>
+      </form>
+    </dialog>
+  </body>
+</html>

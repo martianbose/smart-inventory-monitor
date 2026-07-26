@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: smart-inventory-monitor
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: smart-inventory serve --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: SMART_INVENTORY_DB
+        value: /tmp/smart_inventory.db
